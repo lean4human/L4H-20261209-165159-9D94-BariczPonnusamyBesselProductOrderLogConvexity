@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $I_\\nu$ and $K_\\nu$ denote the modified Bessel functions of the first and second kinds.",
+      "id": "bessel-functions-and-product",
+      "lean_fragment": "/-- The Gamma-denominator series for the modified Bessel function of the first kind. -/\nnoncomputable def bariczBesselI (ν u : ℝ) : ℝ :=\n  ∑' k : ℕ, (u / 2) ^ ((2 * k : ℕ) + ν) /\n    ((k.factorial : ℝ) * Real.Gamma (k + ν + 1))\n\n/-- The connection formula for the second-kind function at noninteger orders. -/\nnoncomputable def bariczBesselKConnection (ν u : ℝ) : ℝ :=\n  (Real.pi / 2) * (bariczBesselI (-ν) u - bariczBesselI ν u) / Real.sin (ν * Real.pi)\n\n/-- The second-kind function, with integer orders evaluated by the order limit. -/\nnoncomputable def bariczBesselK (ν u : ℝ) : ℝ := by\n  classical\n  exact if ∀ n : ℤ, ν ≠ (n : ℝ) then bariczBesselKConnection ν u\n    else Filter.limUnder (nhdsWithin ν {μ : ℝ | ∀ n : ℤ, μ ≠ (n : ℝ)})\n      (fun μ => bariczBesselKConnection μ u)\n\nnoncomputable def bariczBesselProduct (u ν : ℝ) : ℝ :=\n  bariczBesselI ν u * bariczBesselK ν u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The argument $u$ is a positive real number. The order $\\nu$ ranges over all real numbers greater than $-1$, including integers.",
+      "id": "positive-argument-and-real-order-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ u : ℝ, 0 < u →\n    (∀ ν ∈ Set.Ioi (-1 : ℝ), 0 < bariczBesselProduct u ν) ∧\n    ConvexOn ℝ (Set.Ioi (-1 : ℝ)) (fun ν => Real.log (bariczBesselProduct u ν))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At integer orders, the standard $K_\\nu(u)$ is the limit in the order of its noninteger connection formula.",
+      "id": "integer-order-limit",
+      "lean_fragment": "/-- The second-kind function, with integer orders evaluated by the order limit. -/\nnoncomputable def bariczBesselK (ν u : ℝ) : ℝ := by\n  classical\n  exact if ∀ n : ℤ, ν ≠ (n : ℝ) then bariczBesselKConnection ν u\n    else Filter.limUnder (nhdsWithin ν {μ : ℝ | ∀ n : ℤ, μ ≠ (n : ℝ)})\n      (fun μ => bariczBesselKConnection μ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, is the product positive throughout that interval and is $\\nu\\mapsto\\log\\!\\bigl(I_\\nu(u)K_\\nu(u)\\bigr)$ convex on that interval?",
+      "id": "product-positivity",
+      "lean_fragment": "  ∀ u : ℝ, 0 < u →\n    (∀ ν ∈ Set.Ioi (-1 : ℝ), 0 < bariczBesselProduct u ν) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $u>0$, is the function $\\nu\\mapsto I_\\nu(u)K_\\nu(u)$ log-convex on $(-1,\\infty)$?",
+      "id": "logarithmic-convexity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ u : ℝ, 0 < u →\n    (∀ ν ∈ Set.Ioi (-1 : ℝ), 0 < bariczBesselProduct u ν) ∧\n    ConvexOn ℝ (Set.Ioi (-1 : ℝ)) (fun ν => Real.log (bariczBesselProduct u ν))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2185bc0b83f06d1972979b7bb417a15d857f93b5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement preserves the universal quantifier over every fixed positive argument and the full order interval. It explicitly expands log-convexity into positivity of the product and convexity of its logarithm, and the Lean target defines the corresponding real-valued functions.",
+      "credit": "The conjecture is attributed to Árpád Baricz and Saminathan Ponnusamy at the final unnumbered conjecture in section 3 of arXiv:1010.3346v1, printed page 7. The later TrureTuring declaration is cited as prior formal refutation credit.",
+      "motivation": "The paper asks whether the modified Bessel product remains log-convex when the order itself is the variable, after establishing a related square-root parametrization result.",
+      "statement": "Let $I_\\nu$ and $K_\\nu$ denote the modified Bessel functions of the first and second kinds. For every fixed $u>0$, is the function $\\nu\\mapsto I_\\nu(u)K_\\nu(u)$ log-convex on $(-1,\\infty)$? In other words, is the product positive throughout that interval and is $\\nu\\mapsto\\log\\!\\bigl(I_\\nu(u)K_\\nu(u)\\bigr)$ convex on that interval?",
+      "title": "Baricz–Ponnusamy conjecture on order log-convexity of the modified Bessel product"
+    },
+    "zh": {
+      "contribution": "冻结题面保留了对每个固定正自变量的全称量词和完整阶数区间，并将对数凸性展开为乘积为正及其对数函数凸。Lean 目标定义了相应的实值函数。",
+      "credit": "猜想归于 Árpád Baricz 和 Saminathan Ponnusamy，出处是 arXiv:1010.3346v1 第 3 节印刷第 7 页致谢前最后一条未编号猜想。后来的 TrureTuring 声明作为既有形式化否证归属被引用。",
+      "motivation": "论文在给出平方根参数的相关结果后，询问当阶数本身作为变量时，修正贝塞尔函数乘积是否仍然对数凸。",
+      "statement": "设 $I_\\nu$ 和 $K_\\nu$ 分别为第一类和第二类修正贝塞尔函数。对每个固定的 $u>0$，函数 $\\nu\\mapsto I_\\nu(u)K_\\nu(u)$ 在 $(-1,\\infty)$ 上是否对数凸？亦即，该乘积是否在整个区间上为正，且 $\\nu\\mapsto\\log\\!\\bigl(I_\\nu(u)K_\\nu(u)\\bigr)$ 在该区间上是否凸？",
+      "title": "Baricz–Ponnusamy 关于修正贝塞尔函数乘积对阶数对数凸性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165159-9D94-BariczPonnusamyBesselProductOrderLogConvexity",
+  "review_scope": {
+    "boundary_cases": "The frozen definition takes the order limit through noninteger orders for K at the included integer orders, such as zero and one. The witness at minus one half is strictly above the left endpoint.",
+    "correspondence": {
+      "conclusion": "The product is required to be positive at every admissible order and its real logarithm is required to be convex on the same interval.",
+      "correspondence": "Both language versions identify the same functions, fixed argument, open order interval, and ordinary convexity of the positive product’s logarithm. The frozen Lean definition expresses precisely those conditions.",
+      "definitions": "The first-kind function uses its Gamma-denominator series. The second-kind function uses the sine connection formula at noninteger orders and its order limit at integers. The two factors have the same real argument and order.",
+      "hypotheses": "The argument u is an arbitrary positive real number fixed within each order assertion. The order variable ranges over Set.Ioi (-1 : ℝ), which includes its interior integers.",
+      "reviewer": "site-review-1ypZcBbmW2IE26MT0aIx7QLTT0bLCO-ogYFmiDUwivI",
+      "scope": "The target records the authors’ full conjecture. The separately cited TrureTuring refutation contradicts its necessary midpoint inequality at three admissible noninteger orders.",
+      "source_statement": "The final conjecture in section 3 on printed page 7 asks whether the product of the modified Bessel functions at the same order is log-convex in the order on the open interval above minus one for every fixed positive argument."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib and uses real Gamma, sine, the order filter, real logarithm, and ConvexOn. DLMF 10.25.2 and 10.27.4 are the definition references. The pinned TrureTuring lemma enters the separate disproof.",
+    "domains": "The positive argument and all orders are real. The open ray excludes minus one, includes negative orders above minus one, and has no upper endpoint.",
+    "nonvacuity": "The argument u=1 is admissible, and the three orders −1/2, 1/2, and 3/2 give a midpoint of two points in the stated interval.",
+    "preparer": "site-publication-2185bc0b83f06d1972979b7bb417a15d857f93b5",
+    "reviewer": "site-review-1ypZcBbmW2IE26MT0aIx7QLTT0bLCO-ogYFmiDUwivI",
+    "source_sha256": "78ad4f5a1360b036380a4ab100aa355a8423a018488cc3d6059062766a12d5b7",
+    "target_digest": "616672a4c898876c129ed68c2f9d7ac9e06c898b27d04f600cc48bca5998d0b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Saminathan Ponnusamy"
+    ],
+    "locator": "arXiv:1010.3346v1, §3, printed p. 7 (PDF page 7), final unnumbered Conjecture immediately before Acknowledgments.",
+    "path": "README.md",
+    "prior_credit": "Baricz and Ponnusamy posed the conjecture in their 2010 preprint. The cited TrureTuring theorem refutes its necessary midpoint inequality at argument 1 and orders −1/2, 1/2, and 3/2. Convexity of the logarithm of the positive product would imply that midpoint inequality.",
+    "revision": "2185bc0b83f06d1972979b7bb417a15d857f93b5",
+    "sha256": "78ad4f5a1360b036380a4ab100aa355a8423a018488cc3d6059062766a12d5b7"
+  },
+  "source_digest": "78ad4f5a1360b036380a4ab100aa355a8423a018488cc3d6059062766a12d5b7",
+  "sources": {
+    "README.md": {
+      "sha256": "78ad4f5a1360b036380a4ab100aa355a8423a018488cc3d6059062766a12d5b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The Gamma-denominator series for the modified Bessel function of the first kind. -/\nnoncomputable def bariczBesselI (ν u : ℝ) : ℝ :=\n  ∑' k : ℕ, (u / 2) ^ ((2 * k : ℕ) + ν) /\n    ((k.factorial : ℝ) * Real.Gamma (k + ν + 1))\n\n/-- The connection formula for the second-kind function at noninteger orders. -/\nnoncomputable def bariczBesselKConnection (ν u : ℝ) : ℝ :=\n  (Real.pi / 2) * (bariczBesselI (-ν) u - bariczBesselI ν u) / Real.sin (ν * Real.pi)\n\n/-- The second-kind function, with integer orders evaluated by the order limit. -/\nnoncomputable def bariczBesselK (ν u : ℝ) : ℝ := by\n  classical\n  exact if ∀ n : ℤ, ν ≠ (n : ℝ) then bariczBesselKConnection ν u\n    else Filter.limUnder (nhdsWithin ν {μ : ℝ | ∀ n : ℤ, μ ≠ (n : ℝ)})\n      (fun μ => bariczBesselKConnection μ u)\n\nnoncomputable def bariczBesselProduct (u ν : ℝ) : ℝ :=\n  bariczBesselI ν u * bariczBesselK ν u\n\n/-- The final conjecture of Baricz and Ponnusamy for every real order above −1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ u : ℝ, 0 < u →\n    (∀ ν ∈ Set.Ioi (-1 : ℝ), 0 < bariczBesselProduct u ν) ∧\n    ConvexOn ℝ (Set.Ioi (-1 : ℝ)) (fun ν => Real.log (bariczBesselProduct u ν))\n",
+    "state": "preparing",
+    "target_digest": "616672a4c898876c129ed68c2f9d7ac9e06c898b27d04f600cc48bca5998d0b9"
+  },
+  "target_id": "proposition"
+}

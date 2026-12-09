@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Γ-denominator series also supplies I at the reflected order used by the connection formula. The limiting branch fills the integer orders of K.",
+      "clause": "bessel-functions-and-product",
+      "conclusion": "The multiplication in bariczBesselProduct u ν has the two factors named in paper section 1 at the same order and argument.",
+      "definitions": "The first-kind series has the real power 2k+ν and denominator k! Γ(k+ν+1). The second-kind connection uses (I₋ν−Iν) divided by sin(πν), with the factor π/2.",
+      "dependencies": "Paper section 1, printed page 1, names these functions and refers to Watson. The series and connection formula correspond to DLMF 10.25.2 and 10.27.4.",
+      "hypotheses": "The formal assertion invokes these functions at u>0. For K the sine quotient is evaluated only on the noninteger branch.",
+      "nonvacuity": "The definitions are used, for example, at u=1 and order ν=1/2, where the connection formula has nonzero sine denominator.",
+      "quantifiers": "Both named Bessel functions take a real order ν and a common real argument u, with the target quantifying u once for the product.",
+      "scope_and_credit": "The Bessel functions are standard objects. Baricz and Ponnusamy are credited for posing the conjecture about their common-order product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints u=0 and ν=−1 are excluded. The real orders zero and one lie inside the conjecture’s order interval.",
+      "clause": "positive-argument-and-real-order-domain",
+      "conclusion": "For each allowed u, the target requires both pointwise positivity and convexity of the log on the same order domain.",
+      "definitions": "The formal Set.Ioi (-1 : ℝ) means the real orders strictly greater than minus one, exactly the open interval written in the conjecture.",
+      "dependencies": "The conjecture at paper.txt line 400 gives the positive argument and order ray. The frozen Target.lean expresses them at lines 25–28.",
+      "hypotheses": "The target assumes 0 < u. The conjecture permits each real order greater than minus one, including orders between minus one and zero.",
+      "nonvacuity": "At u=1, the interval includes each of the three half-integer orders cited in the independent refutation.",
+      "quantifiers": "The phrase for all u>0 fixed gives the outer real universal quantifier. Positivity and convexity use the same u and the entire specified order ray.",
+      "scope_and_credit": "The universal argument and full order domain belong to the 2010 conjecture of Baricz and Ponnusamy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the interior integer zero, K uses the order limit. The value at order minus one is outside the interval covered by the conjecture.",
+      "clause": "integer-order-limit",
+      "conclusion": "The second-kind function used by the positivity and convexity clauses includes the standard values at integer orders.",
+      "definitions": "The integer branch uses Filter.limUnder along the neighborhood restricted to orders avoiding every integer cast, with the noninteger connection as the function.",
+      "dependencies": "The frozen assumptions specify the order limit, following the convention after DLMF 10.27.4. The implementation is at Target.lean lines 14–19.",
+      "hypotheses": "The standard order limit is used at each integer order for the fixed positive argument. The sine quotient is used at every noninteger order.",
+      "nonvacuity": "The conjecture uses the integer branch at zero and the quotient branch at one half, both at the admissible argument u=1.",
+      "quantifiers": "The proposition covers every interior real order. The test against every integer cast determines which definition of K applies to that order.",
+      "scope_and_credit": "The branch formalizes the standard second-kind function used by the authors. The upstream refutation samples noninteger orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity requirement applies to both the integer values and the noninteger values everywhere inside the open interval.",
+      "clause": "product-positivity",
+      "conclusion": "Strict positivity throughout the interval supplies the domain condition for the real logarithm in the definition of log-convexity.",
+      "definitions": "The positive quantity is the product Iν(u)Kν(u) formed by bariczBesselProduct, and the logarithm of this product is the function used in the next conjunct.",
+      "dependencies": "The frozen README spells out positivity and Target.lean line 27 places it as the first conjunct. The paper expresses it through the log-convexity condition.",
+      "hypotheses": "The argument is fixed and positive and the order is inside the same interval as in the convexity clause.",
+      "nonvacuity": "The positivity assertion has instances such as u=1 and order one half, which are also used to justify exp_log in the downstream midpoint argument.",
+      "quantifiers": "For each positive u, the positivity clause ranges over every real order in the open ray above minus one.",
+      "scope_and_credit": "The explicit positivity clause records the standard positive-function interpretation of the authors’ log-convexity conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open ray is closed under convex combinations of its members. The counterexample at orders −1/2, 1/2, 3/2 is entirely in the interior.",
+      "clause": "logarithmic-convexity",
+      "conclusion": "The target asserts ordinary convexity of the logarithm. This requires the log value at a midpoint to be at most the mean of the endpoint log values.",
+      "definitions": "ConvexOn applies to ν ↦ Real.log (bariczBesselProduct u ν), the logarithm of the same product in the conjecture.",
+      "dependencies": "The frozen target uses Mathlib ConvexOn and Real.log. In the candidate solution, positivity permits exponentiation of the midpoint inequality and use of the fixed result.",
+      "hypotheses": "The outer restriction is positivity of u and the two orders must belong to the open ray above minus one. The product positivity is asserted on that entire ray.",
+      "nonvacuity": "The midpoint weights one half and one half give an admissible instance at the cited three orders and at the fixed argument u=1.",
+      "quantifiers": "For every fixed real u>0, ConvexOn entails the convexity inequality for any two orders in the stated ray and real nonnegative weights summing to one.",
+      "scope_and_credit": "The order log-convexity assertion belongs to the final conjecture. Theorem 1(4) treats a square-root parametrization, and TrureTuring receives prior formal refutation credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9fb0afdd2a5c85cbacce48e0bb7071e8b850e7d432457c753336bb8e9e88f6ea",
+  "repository": "lean4human/L4H-20261209-165159-9D94-BariczPonnusamyBesselProductOrderLogConvexity",
+  "reviewer_operation": "site-review-1ypZcBbmW2IE26MT0aIx7QLTT0bLCO-ogYFmiDUwivI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s opening defines the first- and second-kind functions and their common-order product. The entire final unnumbered conjecture in section 3, printed page 7, is carried by the frozen README statement and assumptions. The five clauses cover the standard function definitions, all fixed positive arguments, the full real order ray including integers, and both components of log-convexity. The nearby square-root statement appears as Theorem 1(4), and the earlier conjecture in Remark 1 is answered in the paper. The later noninteger midpoint refutation is cited with independent proof credit.",
+  "source_digest": "78ad4f5a1360b036380a4ab100aa355a8423a018488cc3d6059062766a12d5b7",
+  "target_id": "proposition"
+}
