@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165159-9D94-BariczPonnusamyBesselProductOrderLogConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $I_\\nu$ and $K_\\nu$ denote the modified Bessel functions of the first and second kinds. For every fixed $u>0$, is the function $\\nu\\mapsto I_\\nu(u)K_\\nu(u)$ log-convex on $(-1,\\infty)$? In other words, is the product positive throughout that interval and is $\\nu\\mapsto\\log\\!\\bigl(I_\\nu(u)K_\\nu(u)\\bigr)$ convex on that interval?",
+          "title": "Baricz–Ponnusamy conjecture on order log-convexity of the modified Bessel product",
+          "value": "The conjecture concerns how the product changes with the order at a fixed argument. It asks for log-convexity in $\\nu$ itself, following the log-convexity result for the square-root parametrization in Theorem 1(4)."
+        },
+        "zh": {
+          "statement": "设 $I_\\nu$ 和 $K_\\nu$ 分别为第一类和第二类修正贝塞尔函数。对每个固定的 $u>0$，函数 $\\nu\\mapsto I_\\nu(u)K_\\nu(u)$ 在 $(-1,\\infty)$ 上是否对数凸？亦即，该乘积是否在整个区间上为正，且 $\\nu\\mapsto\\log\\!\\bigl(I_\\nu(u)K_\\nu(u)\\bigr)$ 在该区间上是否凸？",
+          "title": "Baricz–Ponnusamy 关于修正贝塞尔函数乘积对阶数对数凸性的猜想",
+          "value": "猜想考察固定自变量下乘积随阶数的变化。继定理 1(4) 证明平方根参数下的对数凸性后，作者进一步询问乘积是否直接关于阶数 $\\nu$ 对数凸。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Saminathan Ponnusamy"
+        ],
+        "locator": "arXiv:1010.3346v1, §3, printed p. 7 (PDF page 7), final unnumbered Conjecture immediately before Acknowledgments.",
+        "path": "README.md",
+        "prior_credit": "Baricz and Ponnusamy posed the conjecture in their 2010 preprint. The cited TrureTuring theorem refutes its necessary midpoint inequality at argument 1 and orders −1/2, 1/2, and 3/2. Convexity of the logarithm of the positive product would imply that midpoint inequality.",
+        "revision": "2185bc0b83f06d1972979b7bb417a15d857f93b5",
+        "sha256": "78ad4f5a1360b036380a4ab100aa355a8423a018488cc3d6059062766a12d5b7"
+      },
+      "state": "preparing",
+      "target_digest": "616672a4c898876c129ed68c2f9d7ac9e06c898b27d04f600cc48bca5998d0b9"
+    }
+  }
 }
