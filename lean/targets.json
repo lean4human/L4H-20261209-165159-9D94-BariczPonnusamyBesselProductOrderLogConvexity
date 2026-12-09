@@ -24,6 +24,30 @@
           "value": "猜想考察固定自变量下乘积随阶数的变化。继定理 1(4) 证明平方根参数下的对数凸性后，作者进一步询问乘积是否直接关于阶数 $\\nu$ 对数凸。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen definition takes the order limit through noninteger orders for K at the included integer orders, such as zero and one. The witness at minus one half is strictly above the left endpoint.",
+        "correspondence": {
+          "conclusion": "The product is required to be positive at every admissible order and its real logarithm is required to be convex on the same interval.",
+          "correspondence": "Both language versions identify the same functions, fixed argument, open order interval, and ordinary convexity of the positive product’s logarithm. The frozen Lean definition expresses precisely those conditions.",
+          "definitions": "The first-kind function uses its Gamma-denominator series. The second-kind function uses the sine connection formula at noninteger orders and its order limit at integers. The two factors have the same real argument and order.",
+          "hypotheses": "The argument u is an arbitrary positive real number fixed within each order assertion. The order variable ranges over Set.Ioi (-1 : ℝ), which includes its interior integers.",
+          "reviewer": "site-review-1ypZcBbmW2IE26MT0aIx7QLTT0bLCO-ogYFmiDUwivI",
+          "scope": "The target records the authors’ full conjecture. The separately cited TrureTuring refutation contradicts its necessary midpoint inequality at three admissible noninteger orders.",
+          "source_statement": "The final conjecture in section 3 on printed page 7 asks whether the product of the modified Bessel functions at the same order is log-convex in the order on the open interval above minus one for every fixed positive argument."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib and uses real Gamma, sine, the order filter, real logarithm, and ConvexOn. DLMF 10.25.2 and 10.27.4 are the definition references. The pinned TrureTuring lemma enters the separate disproof.",
+        "domains": "The positive argument and all orders are real. The open ray excludes minus one, includes negative orders above minus one, and has no upper endpoint.",
+        "evidence": {
+          "audit_sha256": "b8e4e1cafb31fce32c6d288998bca4229741b52738c4869e790bf8a44d1971da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9fb0afdd2a5c85cbacce48e0bb7071e8b850e7d432457c753336bb8e9e88f6ea"
+        },
+        "nonvacuity": "The argument u=1 is admissible, and the three orders −1/2, 1/2, and 3/2 give a midpoint of two points in the stated interval.",
+        "preparer": "site-publication-2185bc0b83f06d1972979b7bb417a15d857f93b5",
+        "reviewer": "site-review-1ypZcBbmW2IE26MT0aIx7QLTT0bLCO-ogYFmiDUwivI",
+        "source_sha256": "78ad4f5a1360b036380a4ab100aa355a8423a018488cc3d6059062766a12d5b7",
+        "target_digest": "616672a4c898876c129ed68c2f9d7ac9e06c898b27d04f600cc48bca5998d0b9"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -35,7 +59,7 @@
         "revision": "2185bc0b83f06d1972979b7bb417a15d857f93b5",
         "sha256": "78ad4f5a1360b036380a4ab100aa355a8423a018488cc3d6059062766a12d5b7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "616672a4c898876c129ed68c2f9d7ac9e06c898b27d04f600cc48bca5998d0b9"
     }
   }
